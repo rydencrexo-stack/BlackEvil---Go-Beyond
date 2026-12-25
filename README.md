@@ -299,7 +299,6 @@ The proposed processing pipeline:
 ## Installation and Setup
 
 ### Prerequisites
-
 - Node.js
 - npm
 - Git
@@ -398,11 +397,11 @@ BLACKEVIL is intended for defensive cybersecurity monitoring, threat detection, 
 
 ## Author
 
-**BLACKEVIL — GO BEYOND THIS.**
+**Atharva Abhijit Deshmukh**
 
-Created and developed independently as a cybersecurity project for HackCrypt 2.0.
+Creator and Developer of BLACKEVIL.
 
-**Problem Statement:** PS-01 — Intelligent Multi-Stage Cyberattack Detection and Automated Threat Correlation System.
+Cybersecurity | Full-Stack Development | AI & Threat Intelligence
 
 ---
 
