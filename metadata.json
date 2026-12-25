@@ -1,0 +1,6 @@
+{
+  "name": "BLACKEVIL — Cyber Defence Intelligence Platform",
+  "description": "AI-powered cyber defence intelligence, multi-stage attack detection, and threat investigation workspace (simulated demonstration).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

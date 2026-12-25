@@ -1,0 +1,238 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+@import "@xyflow/react/dist/style.css";
+
+:root {
+  --bg-canvas: #f4f5f7;
+  --bg-secondary: #ffffff;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f8f9fb;
+  --bg-elevated: #eceef2;
+  --border-subtle: #e2e4ea;
+  --border-strong: #cdd1dc;
+  --text-primary: #0f1117;
+  --text-secondary: #3f4454;
+  --text-muted: #5d6272;
+  --accent-crimson: #e11d48;
+  --accent-crimson-hover: #be123c;
+  --accent-magenta: #c026d3;
+  --accent-highlight: #e11d48;
+  --status-success: #16a34a;
+  --status-warning: #d97706;
+  --status-critical: #dc2626;
+  --chart-grid: rgba(15, 17, 23, 0.08);
+  --chart-axis: #5d6272;
+  --flow-bg: #eef0f4;
+  --flow-dot: #cbd0db;
+}
+
+.dark {
+  --bg-canvas: #08090d;
+  --bg-secondary: #101116;
+  --bg-card: #15161d;
+  --bg-card-hover: #1b1d26;
+  --bg-elevated: #1c1e28;
+  --border-subtle: #232531;
+  --border-strong: #323546;
+  --text-primary: #f8fafc;
+  --text-secondary: #c8cbd8;
+  --text-muted: #858797;
+  --accent-crimson: #e11d48;
+  --accent-crimson-hover: #ff3355;
+  --accent-magenta: #d946ef;
+  --accent-highlight: #ff3355;
+  --status-success: #22c55e;
+  --status-warning: #f59e0b;
+  --status-critical: #ff3355;
+  --chart-grid: rgba(248, 250, 252, 0.06);
+  --chart-axis: #858797;
+  --flow-bg: #0c0d12;
+  --flow-dot: #262938;
+}
+
+@theme inline {
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--accent-crimson);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Curved frosted glass surfaces */
+.glass-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(246, 247, 251, 0.68) 100%
+  );
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(15, 17, 23, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 8px 28px -18px rgba(15, 17, 23, 0.14);
+}
+
+.dark .glass-panel {
+  background: linear-gradient(
+    155deg,
+    rgba(26, 28, 38, 0.72) 0%,
+    rgba(16, 17, 23, 0.62) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.075);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 14px 36px -22px rgba(0, 0, 0, 0.85);
+}
+
+.glass-bar {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid rgba(15, 17, 23, 0.1);
+  box-shadow: 0 12px 32px -12px rgba(15, 17, 23, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.dark .glass-bar {
+  background: rgba(16, 17, 24, 0.76);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.glass-btn {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid rgba(15, 17, 23, 0.1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), border-color 140ms ease, background-color 140ms ease;
+}
+
+.dark .glass-btn {
+  background: rgba(26, 28, 38, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.glass-btn:hover {
+  border-color: rgba(225, 29, 72, 0.45);
+}
+
+button:active {
+  transform: scale(0.975);
+}
+
+.soc-ambient-canvas {
+  background-color: var(--bg-canvas);
+  background-image:
+    radial-gradient(ellipse 55% 42% at 18% 0%, rgba(225, 29, 72, 0.07), transparent 65%),
+    radial-gradient(ellipse 48% 36% at 92% 100%, rgba(217, 70, 239, 0.05), transparent 62%);
+}
+
+.dark .soc-ambient-canvas {
+  background-color: var(--bg-canvas);
+  background-image:
+    radial-gradient(ellipse 55% 42% at 18% 0%, rgba(225, 29, 72, 0.11), transparent 65%),
+    radial-gradient(ellipse 48% 36% at 92% 96%, rgba(217, 70, 239, 0.08), transparent 62%);
+}
+
+@keyframes ticker-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ticker-marquee 140s linear infinite;
+  will-change: transform;
+}
+
+.ticker-container:hover .ticker-track {
+  animation-play-state: paused;
+}
+
+/* Custom slim scrollbar for dense SOC tables & sidebar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* React Flow theme integration */
+.react-flow__controls {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: 10px !important;
+  overflow: hidden;
+  box-shadow: none !important;
+}
+
+.react-flow__controls-button {
+  background: var(--bg-card) !important;
+  color: var(--text-primary) !important;
+  border-bottom: 1px solid var(--border-subtle) !important;
+  fill: var(--text-primary) !important;
+}
+
+.react-flow__controls-button:hover {
+  background: var(--bg-card-hover) !important;
+}
+
+.react-flow__controls-button:last-child {
+  border-bottom: none !important;
+}
+
+.react-flow__attribution {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
